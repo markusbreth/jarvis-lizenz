@@ -24,6 +24,7 @@ on:
 # und die sind fuer oeffentliche Repos kostenlos.
 jobs:
   pruefstand:
+    # hosted: öffentliches Repo — die Flotte mountet docker.sock und darf nie fremde PRs fahren; für öffentliche Repos kostenlos
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
