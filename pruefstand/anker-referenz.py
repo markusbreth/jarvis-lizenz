@@ -33,6 +33,12 @@ tmp = pathlib.Path(tempfile.mkdtemp())/"pub.pem"; tmp.write_text(pub)
 import importlib, license as ref  # noqa: E402
 importlib.reload(ref)
 ref._PUBKEY_PATH = tmp
+# Seit 914aa66 (E-Mail-Dashboard) prueft die Referenz zusaetzlich den Fingerabdruck
+# des Schluessels gegen eine Konstante im Code. Ohne diese Zeile lehnt sie den
+# Testschluessel ab, und jeder gueltige Fall heisst „invalid".
+import hashlib  # noqa: E402
+from cryptography.hazmat.primitives.serialization import load_pem_public_key  # noqa: E402
+ref._PUBKEY_SHA256 = hashlib.sha256(load_pem_public_key(pub.encode()).public_bytes_raw()).hexdigest()
 from datetime import datetime, timezone  # noqa: E402
 
 # Die Referenz kennt ihr Produkt als Konstante "jarvis-email"; die Faelle nutzen
