@@ -78,6 +78,11 @@ jobs:
           echo "$aus" | tail -8
           echo "$aus" | grep -qE '^ℹ tests [1-9]' || { echo "::error::keine JS-Fälle gelaufen"; exit 1; }
 
+      # Nur die Prüffälle an Attrappen. Der Messlauf selbst braucht die Programme
+      # nebenan und läuft darum nur auf dem Mac (`python3 pruefstand/fassungen.py`).
+      - name: Fassungsmesser (Attrappen)
+        run: python pruefstand/test_fassungen.py
+
       # Die mitgelieferte `index.d.ts` gegen den echten Gebrauch halten. Eine
       # FALSCHE Deklaration ist schlimmer als keine: sie prueft durch und
       # luegt — der Compiler gibt eine Zusicherung ab, die das Laufzeit-
