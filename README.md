@@ -80,6 +80,7 @@ war: [VERTRAG.md](VERTRAG.md#seit-022-die-form-entscheidet-nicht-eine-liste).
 pruefstand/laeufer.sh            # alle Bauarten über dieselben Fälle
 pruefstand/laeufer.sh py js      # nur bestimmte
 python3 pruefstand/erzeuge-faelle.py   # Fälle neu erzeugen (echte Signaturen)
+python3 pruefstand/fassungen.py        # welche Fassung steckt in welchem Programm? (nur lesen; die Programmliste ist privat und liegt auf dem Mac)
 ```
 
 **Der Punkt ist nicht, dass jede Bauart Tests hat — sondern dass sie dieselbe
